@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Vulpeto Abeleto :: Форум эсперанто-клуба</title>
+<style>
+  body {
+    background: #008080;
+    color: #000;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 11px;
+    margin: 0;
+    padding: 8px 0;
+  }
+
+  .page-wrap {
+    width: 780px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border: 2px solid #000080;
+  }
+
+  .header {
+    background: #000080;
+    color: #FFFFFF;
+    padding: 8px;
+    border-bottom: 2px solid #808080;
+  }
+
+  .logo {
+    font-family: "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: bold;
+    color: #FFFF00;
+    text-shadow: 1px 1px #000;
+    line-height: 1;
+  }
+
+  .tagline {
+    color: #C0C0C0;
+    font-size: 10px;
+    margin-top: 2px;
+  }
+
+  .toplinks {
+    font-size: 10px;
+    color: #C0C0C0;
+  }
+
+  .toplinks a {
+    color: #FFFF00;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .marquee {
+    color: #FF0000;
+    font-weight: bold;
+    background: #FFFFE0;
+    border-top: 1px solid #808080;
+    border-bottom: 1px solid #808080;
+    padding: 2px;
+  }
+
+  .nav {
+    background: #C0C0C0;
+    border-top: 1px solid #FFFFFF;
+    border-bottom: 1px solid #808080;
+    padding: 3px;
+  }
+
+  .nav a {
+    color: #000080;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 2px 6px;
+    border: 1px solid #C0C0C0;
+    cursor: pointer;
+  }
+
+  .nav a:hover {
+    background: #000080;
+    color: #FFFFFF;
+  }
+
+  .nav a.active {
+    background: #000080;
+    color: #FFFFFF;
+    border: 1px inset #FFFFFF;
+  }
+
+  .crumb {
+    background: #E0E0E0;
+    padding: 4px;
+    border-bottom: 1px solid #808080;
+    font-size: 10px;
+  }
+
+  .content {
+    padding: 8px;
+    background: #F5F5F5;
+  }
+
+  .forum-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #808080;
+    margin-bottom: 8px;
+  }
+
+  .forum-table th {
+    background: #000080;
+    color: #FFFFFF;
+    font-weight: bold;
+    padding: 4px;
+    border: 1px solid #808080;
+    font-size: 11px;
+    text-align: left;
+  }
+
+  .forum-table td {
+    background: #FFFFFF;
+    border: 1px solid #C0C0C0;
+    padding: 4px;
+    vertical-align: top;
+  }
+
+  .forum-table tr.alt td {
+    background: #EFEFEF;
+  }
+
+  .box {
+    border: 1px solid #808080;
+    background: #FFFFFF;
+    margin-bottom: 8px;
+  }
+
+  .box-title {
+    background: #000080;
+    color: #FFFFFF;
+    padding: 3px 5px;
+    font-weight: bold;
+  }
+
+  .box-body {
+    padding: 6px;
+  }
+
+  .small {
+    font-size: 10px;
+    color: #606060;
+  }
+
+  .link {
+    color: #0000FF;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .btn {
+    background: #C0C0C0;
+    border: 2px outset #FFFFFF;
+    padding: 2px 8px;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  .btn:active {
+    border-style: inset;
+  }
+
+  input, select, textarea {
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 11px;
+    border: 2px inset #FFFFFF;
+    background: #FFFFFF;
+  }
+
+  .counter {
+    background: #000000;
+    color: #00FF00;
+    font-family: "Courier New", monospace;
+    padding: 1px 4px;
+    border: 1px inset #FFFFFF;
+  }
+
+  .online {
+    color: #008000;
+    font-weight: bold;
+  }
+
+  .poll {
+    border: 1px dashed #808080;
+    padding: 4px;
+    background: #FFFFE0;
+    margin-bottom: 8px;
+  }
+
+  .quote {
+    border-left: 3px solid #000080;
+    padding-left: 6px;
+    color: #404040;
+    font-style: italic;
+    margin: 6px 0;
+  }
+
+  .footer {
+    background: #C0C0C0;
+    border-top: 1px solid #FFFFFF;
+    padding: 5px;
+    text-align: center;
+    font-size: 10px;
+    color: #404040;
+  }
+
+  .footer a {
+    color: #000080;
+  }
+
+  .page {
+    display: none;
+  }
+
+  .page.active {
+    display: block;
+  }
+
+  h2 {
+    font-family: "Times New Roman", serif;
+    font-size: 18px;
+    color: #000080;
+    margin: 0 0 6px 0;
+    border-bottom: 1px solid #808080;
+  }
+
+  h3 {
+    font-size: 12px;
+    color: #000080;
+    margin: 8px 0 4px;
+  }
+
+  ul {
+    margin: 4px 0 4px 18px;
+    padding: 0;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid #C0C0C0;
+    margin: 6px 0;
+  }
+</style>
+</head>
+<body>
+
+<table class="page-wrap" cellpadding="0" cellspacing="0" border="0" align="center">
+  <tr>
+    <td class="header">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td>
+            <div class="logo">Vulpeto Abeleto</div>
+            <div class="tagline">Эсперанто • движение • общение • форум</div>
+          </td>
+          <td align="right" valign="top">
+            <div class="toplinks">
+              <a onclick="showPage('home')">Главная</a> |
+              <a onclick="showPage('about')">О клубе</a> |
+              <a onclick="showPage('calendar')">Календарь</a> |
+              <a onclick="showPage('join')">Alighi</a> |
+              <a onclick="showPage('privacy')">Политика</a> |
+              <a onclick="showPage('faq')">FAQ</a> |
+              <a onclick="showPage('guestbook')">Гостевая</a>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  <tr>
+    <td>
+      <marquee class="marquee" behavior="alternate" scrollamount="3">
+        Добро пожаловать на форум Vulpeto Abeleto! Эсперанто — язык дружбы! Не забудьте прочитать политику конфиденциальности.
+      </marquee>
+    </td>
+  </tr>
+
+  <tr>
+    <td class="nav">
+      <a href="#home" data-page="home" onclick="return showPage('home')">Форум</a>
+      <a href="#about" data-page="about" onclick="return showPage('about')">О клубе</a>
+      <a href="#calendar" data-page="calendar" onclick="return showPage('calendar')">Календарь встреч</a>
+      <a href="#join" data-page="join" onclick="return showPage('join')">Вступление / Alighi</a>
+      <a href="#privacy" data-page="privacy" onclick="return showPage('privacy')">Политика</a>
+      <a href="#faq" data-page="faq" onclick="return showPage('faq')">FAQ</a>
+      <a href="#guestbook" data-page="guestbook" onclick="return showPage('guestbook')">Гостевая</a>
+    </td>
+  </tr>
+
+  <tr>
+    <td class="crumb" id="crumb">
+      Vulpeto Abeleto Forum Index -> Главная
+    </td>
+  </tr>
+
+  <tr>
+    <td class="content">
+
+      <!-- ГЛАВНАЯ -->
+      <div id="home" class="page active">
+        <h2>Vulpeto Abeleto — форум эсперанто-клуба</h2>
+
+        <div class="box">
+          <div class="box-title">Добро пожаловать, Гость!</div>
+          <div class="box-body">
+            <p>
+              <b>Vulpeto Abeleto</b> — информационная площадка и форма записи
+              в некоммерческий клуб любителей языка эсперанто. Клуб основан
+              в ноябре 2024 года двумя энтузиастами. Основатель —
+              <b>Максим Семененко</b>.
+            </p>
+
+            <div class="quote">
+              «Я всегда верил, что язык — это не цель, а инструмент» —
+              Максим Семененко
+            </div>
+
+            <p>
+              Почётный член клуба — <b>Анна Стриганова</b>, преподаватель
+              эсперанто, писательница и редактор, соавтор
+              «Учебника языка эсперанто».
+            </p>
+
+            <p class="small">
+              Признаков мошенничества, онлайн-оплаты или сбора платёжных данных
+              нет. Но есть технические и юридические особенности — см. раздел
+              «Политика».
+            </p>
+          </div>
+        </div>
+
+        <table class="forum-table">
+          <tr>
+            <th>Раздел</th>
+            <th>Темы</th>
+            <th>Сообщения</th>
+            <th>Последнее</th>
+          </tr>
+          <tr>
+            <td>
+              <a class="link" onclick="showPage('about')">О клубе</a><br>
+              <span class="small">Кто мы и зачем</span>
+            </td>
+            <td>4</td>
+            <td>17</td>
+            <td>
+              Сегодня, 10:24<br>
+              <span class="small">Максим</span>
+            </td>
+          </tr>
+          <tr class="alt">
+            <td>
+              <a class="link" onclick="showPage('calendar')">Календарь встреч</a><br>
+              <span class="small">Libroklubo, конгресс, Zoom</span>
+            </td>
+            <td>3</td>
+            <td>9</td>
+            <td>
+              Вчера, 19:03<br>
+              <span class="small">Анна</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <a class="link" onclick="showPage('join')">Вступление / Alighi</a><br>
+              <span class="small">Форма заявки</span>
+            </td>
+            <td>1</td>
+            <td>5</td>
+            <td>
+              28.12.2026<br>
+              <span class="small">Гость</span>
+            </td>
+          </tr>
+          <tr class="alt">
+            <td>
+              <a class="link" onclick="showPage('privacy')">Политика конфиденциальности</a><br>
+              <span class="small">Важные детали</span>
+            </td>
+            <td>2</td>
+            <td>6</td>
+            <td>
+              27.12.2026<br>
+              <span class="small">Админ</span>
+            </td>
+          </tr>
+        </table>
+
+        <div class="box">
+          <div class="box-title">Статистика форума</div>
+          <div class="box-body">
+            Наш пользователь № <span class="counter">0001337</span>
+            • Тем: 10 • Сообщений: 37 • Участников: 2 •
+            <span class="online">Сейчас онлайн: 1 гость</span>
+          </div>
+        </div>
+
+        <div class="poll">
+          <b>Опрос:</b> Вы изучаете эсперанто?<br>
+          <label><input type="radio" name="poll"> Да, активно</label><br>
+          <label><input type="radio" name="poll"> Только начинаю</label><br>
+          <label><input type="radio" name="poll"> Нет, но интересно</label><br>
+          <button class="btn" onclick="alert('Голос учтён! (демо)')">Голосовать</button>
+        </div>
+      </div>
+
+      <!-- О КЛУБЕ -->
+      <div id="about" class="page">
+        <h2>О клубе Vulpeto Abeleto</h2>
+
+        <div class="box">
+          <div class="box-title">Общая информация</div>
+          <div class="box-body">
+            <p>
+              <b>Vulpeto Abeleto</b> — некоммерческий клуб любителей языка
+              эсперанто. Проект объединяет изучение языка с физической
+              активностью и «своей экосистемой» общения. Приложения пока
+              не существуют и не запланированы.
+            </p>
+            <p>Клуб основан в ноябре 2024 года двумя энтузиастами.</p>
+            <ul>
+              <li>
+                <b>Основатель:</b> Максим Семененко. Цитата:
+                «Я всегда верил, что язык — это не цель, а инструмент».
+              </li>
+              <li>
+                <b>Почётный член:</b> Анна Стриганова — преподаватель
+                эсперанто, писательница и редактор, соавтор
+                «Учебника языка эсперанто».
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">Что есть на сайте</div>
+          <div class="box-body">
+            <ul>
+              <li>
+                Календарь встреч: Libroklubo, конгресс 2027, онлайн-встречи
+                в Zoom.
+              </li>
+              <li>
+                Форма вступления <b>/alighi/</b>: имя, email, город, уровень
+                эсперанто, мотивация, согласие с политикой.
+              </li>
+              <li>
+                Политика конфиденциальности. В ней указан домен
+                <code>vulpeto-abeleto.club</code>, хотя сайт работает
+                на <code>.ru</code>.
+              </li>
+              <li>
+                Нет ИНН, ОГРН, ИП или ООО. Оператор ПД — просто
+                «Vulpeto Abeleto».
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">Наша экосистема</div>
+          <div class="box-body">
+            <p>
+              Мы соединяем язык, движение и общение. Пока это форум
+              и офлайн-встречи; приложения не существуют и не запланированы.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- КАЛЕНДАРЬ -->
+      <div id="calendar" class="page">
+        <h2>Календарь встреч</h2>
+
+        <table class="forum-table">
+          <tr>
+            <th>Дата</th>
+            <th>Событие</th>
+            <th>Место</th>
+            <th>Описание</th>
+          </tr>
+          <tr>
+            <td>Каждая среда</td>
+            <td><b>Libroklubo</b></td>
+            <td>Кафе «Пекин»</td>
+            <td>Обсуждение рассказов Германа Гессе на эсперанто.</td>
+          </tr>
+          <tr class="alt">
+            <td>2027</td>
+            <td><b>Vulpeto Abeleto Kongreso 2027</b></td>
+            <td>Москва, офлайн</td>
+            <td>Языковой обмен, воркшопы, спортивные сессии.</td>
+          </tr>
+          <tr>
+            <td>Онлайн</td>
+            <td><b>Zoom-встречи</b></td>
+            <td>Zoom</td>
+            <td>Обсуждение игры, созданной ИИ.</td>
+          </tr>
+        </table>
+
+        <p class="small">
+          Расписание может уточняться. Следите за темами форума.
+        </p>
+      </div>
+
+      <!-- ВСТУПЛЕНИЕ -->
+      <div id="join" class="page">
+        <h2>Вступление в клуб / Alighi</h2>
+
+        <div class="box">
+          <div class="box-title">Форма заявки</div>
+          <div class="box-body">
+            <form action="https://va-reg.spru.run/register" method="post"
+                  onsubmit="return demoSubmit(event)">
+              <table cellpadding="4" cellspacing="0" border="0">
+                <tr>
+                  <td>Имя:</td>
+                  <td><input type="text" name="name" required></td>
+                </tr>
+                <tr>
+                  <td>Email:</td>
+                  <td><input type="email" name="email" required></td>
+                </tr>
+                <tr>
+                  <td>Город:</td>
+                  <td><input type="text" name="city"></td>
+                </tr>
+                <tr>
+                  <td>Уровень эсперанто:</td>
+                  <td>
+                    <select name="level">
+                      <option>Начинающий</option>
+                      <option>Средний</option>
+                      <option>Продвинутый</option>
+                      <option>Не изучаю, но интересно</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Мотивация:</td>
+                  <td>
+                    <textarea name="motivation" rows="4" cols="40"></textarea>
+                  </td>
+                </tr>
+                <tr>
+                  <td colspan="2">
+                    <label>
+                      <input type="checkbox" name="consent" required>
+                      Я согласен с политикой конфиденциальности
+                    </label>
+                  </td>
+                </tr>
+                <tr>
+                  <td colspan="2">
+                    <button class="btn" type="submit">Отправить заявку</button>
+                    <button class="btn" type="reset">Сброс</button>
+                  </td>
+                </tr>
+              </table>
+            </form>
+
+            <p class="small">
+              <b>Важно:</b> форма собирает имя, email, город, уровень
+              эсперанто и мотивацию. Данные отправляются не на сам сайт,
+              а на сторонний API
+              В демо-режиме отправка отключена.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ПОЛИТИКА -->
+      <div id="privacy" class="page">
+        <h2>Политика конфиденциальности</h2>
+
+        <div class="box">
+          <div class="box-title">Ключевые особенности</div>
+          <div class="box-body">
+            <ul>
+              <li>
+                <b>Оператор ПД:</b> «Vulpeto Abeleto». Нет ИНН, ОГРН,
+                ИП или ООО — для некоммерческого клуба это допустимо,
+                но снижает формальную прозрачность.
+              </li>
+              <li>
+                <b>Домены:</b> в политике указан
+                <code>vulpeto-abeleto.club</code>, а сайт работает
+                на <code>vulpeto-abeleto.ru</code>. Возможно, документ
+                писался для другого домена или копировался без адаптации.
+              </li>
+              <li>
+                <b>Форма /alighi/:</b> запрашивает имя, email, город,
+                уровень эсперанто и мотивацию; обязательное согласие
+                с политикой. Отправка — на сторонний API
+                
+              </li>
+              <li>
+                <b>Cookie:</b> рекламных и аналитических cookie нет.
+                Используется только локальное хранилище для запоминания
+                темы, языка и статуса записи.
+              </li>
+              <li>
+                <b>Платежи:</b> онлайн-платежей, подписок и ввода
+                банковских карт нет.
+              </li>
+              <li>
+                <b>Чувствительные данные:</b> не запрашиваются.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">Что это значит для вас</div>
+          <div class="box-body">
+            <p>
+              Если вы рассматриваете вступление, не указывайте избыточные
+              личные сведения и осознавайте, что данные обрабатываются
+              внешним сервисом.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div id="faq" class="page">
+        <h2>FAQ / Частые вопросы</h2>
+
+        <div class="box">
+          <div class="box-title">Это мошеннический сайт?</div>
+          <div class="box-body">
+            Признаков мошенничества, онлайн-оплаты или сбора платёжных
+            данных не обнаружено. Это искренний проект энтузиастов
+            эсперанто.
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">Почему домен .club в политике?</div>
+          <div class="box-body">
+            В политике указан <code>vulpeto-abeleto.club</code>,
+            сайт — на <code>.ru</code>. Это несоответствие стоит учитывать.
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">Куда уходят данные из формы?</div>
+          <div class="box-body">
+            На сторонний API
+            Не указывайте лишние данные.
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">Есть ли приложения?</div>
+          <div class="box-body">
+            Приложения пока не существуют и не запланированы.
+          </div>
+        </div>
+      </div>
+
+      <!-- ГОСТЕВАЯ -->
+      <div id="guestbook" class="page">
+        <h2>Гостевая книга</h2>
+
+        <div class="box">
+          <div class="box-title">Сообщения</div>
+          <div class="box-body">
+            <p>
+              <b>Гость:</b> Привет эсперантистам!
+              <span class="small">28.12.2026 10:15</span>
+            </p>
+            <hr>
+            <p>
+              <b>Максим:</b> Bonvenon!
+              <span class="small">27.12.2026 22:40</span>
+            </p>
+            <hr>
+            <textarea rows="3" cols="50" placeholder="Ваше сообщение..."></textarea><br>
+            <button class="btn"
+                    onclick="alert('Гостевая книга в демо-режиме.')">
+              Отправить
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </td>
+  </tr>
+
+  <tr>
+    <td class="footer">
+      Powered by <b>phpBB 2.0.6</b> © 2001, 2002 phpBB Group<br>
+      Стиль: subSilver (почти) • Vulpeto Abeleto • Эсперанто-клуб<br>
+      <span class="small">
+        Демо-макет. Онлайн-платежей нет. Данные формы — на сторонний API.
+      </span>
+    </td>
+  </tr>
+</table>
+
+<script>
+  const titles = {
+    home: 'Vulpeto Abeleto Forum Index -> Главная',
+    about: 'Vulpeto Abeleto Forum Index -> О клубе',
+    calendar: 'Vulpeto Abeleto Forum Index -> Календарь встреч',
+    join: 'Vulpeto Abeleto Forum Index -> Вступление / Alighi',
+    privacy: 'Vulpeto Abeleto Forum Index -> Политика конфиденциальности',
+    faq: 'Vulpeto Abeleto Forum Index -> FAQ',
+    guestbook: 'Vulpeto Abeleto Forum Index -> Гостевая книга'
+  };
+
+  function showPage(id) {
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(function(p) {
+      p.classList.remove('active');
+    });
+
+    const target = document.getElementById(id);
+    if (target) {
+      target.classList.add('active');
+    }
+
+    const navLinks = document.querySelectorAll('.nav a');
+    navLinks.forEach(function(a) {
+      if (a.getAttribute('data-page') === id) {
+        a.classList.add('active');
+      } else {
+        a.classList.remove('active');
+      }
+    });
+
+    document.getElementById('crumb').textContent =
+      titles[id] || 'Vulpeto Abeleto Forum Index';
+
+    if (location.hash !== '#' + id) {
+      location.hash = id;
+    }
+
+    return false;
+  }
+
+  function demoSubmit(event) {
+    event.preventDefault();
+    alert(
+      'Демо-режим: заявка не отправлена.\n' +
+      'Не указывайте избыточные личные сведения.'
+    );
+    return false;
+  }
+
+  window.onload = function() {
+    const hash = location.hash.substring(1);
+    if (hash && document.getElementById(hash)) {
+      showPage(hash);
+    } else {
+      showPage('home');
+    }
+  };
+</script>
+
+</body>
+</html>
